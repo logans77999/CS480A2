@@ -5,39 +5,49 @@ using UnityEngine;
 public class Observer : MonoBehaviour
 {
     public Transform player;
+    public PlayerMovement playerMovement;
     public GameEnding gameEnding;
 
     bool m_IsPlayerInRange;
 
-    void OnTriggerEnter (Collider other)
+    void OnTriggerEnter(Collider other)
     {
         if (other.transform == player)
         {
             m_IsPlayerInRange = true;
+            playerMovement.EnterDangerZone();
         }
     }
 
-    void OnTriggerExit (Collider other)
+    void OnTriggerExit(Collider other)
     {
         if (other.transform == player)
         {
             m_IsPlayerInRange = false;
+            playerMovement.ExitDangerZone();
         }
     }
 
-    void Update ()
+    void Update()
     {
         if (m_IsPlayerInRange)
         {
             Vector3 direction = player.position - transform.position + Vector3.up;
-            Ray ray = new Ray(transform.position, direction);
-            RaycastHit raycastHit;
-            
-            if (Physics.Raycast (ray, out raycastHit))
+            direction.Normalize();
+
+            float dot = Vector3.Dot(transform.forward, direction);
+
+            if (dot > 0.5f)
             {
-                if (raycastHit.collider.transform == player)
+                Ray ray = new Ray(transform.position, direction);
+                RaycastHit hit;
+
+                if (Physics.Raycast(ray, out hit))
                 {
-                    gameEnding.CaughtPlayer ();
+                    if (hit.collider.transform == player)
+                    {
+                        gameEnding.CaughtPlayer();
+                    }
                 }
             }
         }
