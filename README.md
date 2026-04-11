@@ -1,6 +1,11 @@
 # 480 Assignment 2 
 ## Team Members: Logan Sommerville, Tristyn Lindsay, Harrison Ramos
 
+### Work Division
+- Logan: Linear interpolation
+- Tristyn: Particle
+- Harrison: Dot Product + Sound
+
 ## Dot Product (in observer script)
 ### How it works:
 - Observer (Ghost/Gargoyle POV object) calculate the direction to the player
