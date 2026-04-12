@@ -33,6 +33,7 @@
 - The player now has a health bar that has been added to the UI in the top left of the screen
 - While player is being detected by the observer:
     - The health bar drops a specified amount (40) over the transition duration (.5s)
+        - Establishes a time value for the transition time (t = 0: health is still at 100, t = 0.5: health is at 80, t = 1: health is at 60. Transition stops if player is no longer being detected by the observer)
     - The color of the health bar changes as the bar decreases (healthRatio = 1.0 is full health = green, 0.1 = red)
 
 ## Heartbeat Sound System (in player script) 
