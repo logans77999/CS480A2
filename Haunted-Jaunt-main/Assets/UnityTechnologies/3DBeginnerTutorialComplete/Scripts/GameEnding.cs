@@ -10,6 +10,7 @@ public class GameEnding : MonoBehaviour
     public AudioSource exitAudio;
     public CanvasGroup caughtBackgroundImageCanvasGroup;
     public AudioSource caughtAudio;
+    public PlayerHealth playerHealth;
 
     bool m_IsPlayerAtExit;
     bool m_IsPlayerCaught;
@@ -56,6 +57,11 @@ public class GameEnding : MonoBehaviour
         {
             if (doRestart)
             {
+                // Restore health before restarting
+                if (playerHealth != null)
+                {
+                    playerHealth.RestoreFullHealth();
+                }
                 SceneManager.LoadScene (0);
             }
             else
