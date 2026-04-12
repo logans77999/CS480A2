@@ -7,6 +7,7 @@ public class Observer : MonoBehaviour
     public Transform player;
     public PlayerMovement playerMovement;
     public GameEnding gameEnding;
+    public PlayerHealth playerHealth;
 
     bool m_IsPlayerInRange;
 
@@ -16,6 +17,10 @@ public class Observer : MonoBehaviour
         {
             m_IsPlayerInRange = true;
             playerMovement.EnterDangerZone();
+            if (playerHealth != null)
+            {
+                playerHealth.StartTakingDamage();
+            }
         }
     }
 
@@ -25,6 +30,10 @@ public class Observer : MonoBehaviour
         {
             m_IsPlayerInRange = false;
             playerMovement.ExitDangerZone();
+            if (playerHealth != null)
+            {
+                playerHealth.StopTakingDamage();
+            }
         }
     }
 
@@ -46,7 +55,11 @@ public class Observer : MonoBehaviour
                 {
                     if (hit.collider.transform == player)
                     {
-                        gameEnding.CaughtPlayer();
+                        // Only end game if player is visible AND dead
+                        if (playerHealth != null && playerHealth.IsDead())
+                        {
+                            gameEnding.CaughtPlayer();
+                        }
                     }
                 }
             }

@@ -22,6 +22,19 @@
 - < 0 | behind
 - In the default setting the player is not detected from behind or outside the FOV
 
+## Linear Interpolation
+### How it works:
+- Added a player health bar
+- Changed GameEnding criteria
+- If player is within observer FOV and LOS, health drops smoothly and color changes as healthy decreases
+- Game now ends when the healthbar is empty
+
+## In-game
+- The player now has a health bar that has been added to the UI in the top left of the screen
+- While player is being detected by the observer:
+    - The health bar drops a specified amount (40) over the transition duration (.5s)
+    - The color of the health bar changes as the bar decreases (healthRatio = 1.0 is full health = green, 0.1 = red)
+
 ## Heartbeat Sound System (in player script) 
 ### How it works:
 - A counter increases when a player enters and observer's detection range
