@@ -13,6 +13,7 @@ public class PlayerHealth : MonoBehaviour
     public Color healthyColor = Color.green;
     public Color damagedColor = Color.red;
     public float healthTransitionDuration = 0.5f;
+    public ParticleSystem sweatEffect;
 
     private float m_DisplayedHealth;
     private float m_TransitionTimer;
@@ -54,6 +55,20 @@ public class PlayerHealth : MonoBehaviour
             if (t >= 1f)
             {
                 m_IsTransitioning = false;
+            }
+        }
+        // Sweat effect triggers when health is below 50%
+        if (sweatEffect != null)
+        {
+            if (currentHealth / maxHealth < 0.5f)
+            {
+                if (!sweatEffect.isPlaying)
+                    sweatEffect.Play();
+            }
+            else
+            {
+                if (sweatEffect.isPlaying)
+                    sweatEffect.Stop();
             }
         }
     }
