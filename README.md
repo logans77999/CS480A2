@@ -46,3 +46,12 @@
 - Heartbeat stops when out of range
 - There exists a "spooky" rectange that if you walk in front of it you will hear the heartbeat and get caught
 - Although you can also walk inside in from behind and not get caught but still trigger the hearbeat from being near.
+
+## Particle Effect (SweatParticles on John Lemon)
+### How it works:
+- A ParticleSystem called SweatParticles is attached to JohnLemon as a child object
+- When health drops below 50%, the particle system is triggered by sweatEffect.Play()
+
+### In-game:
+- When JohnLemon's health drops to 50% or less, sweat beads begin to fly off his body.
+- This gives the player a visual cue that they are at half health, aside from the health bar.
